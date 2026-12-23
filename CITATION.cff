@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Exam Prep Assistant in teaching, research, or another project, please cite it as below."
+title: "Exam Prep Assistant"
+abstract: "A portable AI skill and deterministic Python toolkit that builds private, local-first exam-practice applications from study material."
+type: software
+version: 2.1.0
+date-released: 2026-12-23
+license: MIT
+authors:
+  - name: "Exam Prep Assistant contributors"

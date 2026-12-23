@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose a focused improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What user workflow is blocked or awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful change.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ingestion / PDF / DOCX
+        - Question bank
+        - UI / mobile
+        - Launchers / packaging
+        - Skill instructions / docs
+        - Tests / tooling
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This fits a local-first, single-user, offline runtime
+          required: true
+        - label: This does not require external file uploads or telemetry
+          required: true

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/study.db
+data/runtime.json
+data/*.log
+data/pages/
+assets/launcher.applescript

@@ -1,0 +1,27 @@
+/* 主题变量：由 scripts/apply_theme.py 生成，改这里会被覆盖。
+   预设：blue-white（默认，用户这一版）/ scholar-green / ink-night / amber-warm / violet / slate */
+:root{
+  --blue:#1657c8;
+  --blue-deep:#0d3b8f;
+  --blue-ink:#0a2d6b;
+  --blue-soft:#edf3fd;
+  --blue-line:#c9d9f2;
+  --canvas:#f3f6fb;
+  --paper:#ffffff;
+  --panel:#f8fafe;
+  --line:#d9e2ef;
+  --line-strong:#b9c8dd;
+  --text:#15243b;
+  --muted:#6c7c94;
+  --muted-2:#8c9ab0;
+  --green:#177b50;
+  --green-soft:#eef8f2;
+  --green-line:#b7dec7;
+  --red:#b02a24;
+  --red-soft:#fdf1f0;
+  --red-line:#efc0bc;
+  --amber:#956200;
+  --amber-soft:#fff8e8;
+  --amber-line:#f0d69b;
+  --shadow:0 10px 28px rgba(16,45,84,.08);
+}

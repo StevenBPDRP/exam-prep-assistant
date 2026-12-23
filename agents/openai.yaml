@@ -1,0 +1,5 @@
+interface:
+  display_name: "Exam Prep Assistant"
+  short_description: "Build a private offline quiz app from PDFs, notes, or question sets"
+  default_prompt: "Use $exam-prep-assistant to turn my study materials into a local offline exam-practice app with a question bank, notes, and wrong-answer review."
+  icon_large: "./assets/icon.png"

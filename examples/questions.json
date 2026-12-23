@@ -1,0 +1,56 @@
+[
+  {
+    "number": 1,
+    "type": "single",
+    "stem": "Which file stores attempts, favorites, and the wrong-answer book in a generated app?",
+    "options": ["data/bank/questions.json", "data/study.db", "config.json", "content/index.json"],
+    "answer": "B",
+    "explanation": "The local server creates data/study.db as a SQLite database on first use.",
+    "tags": ["Architecture"]
+  },
+  {
+    "number": 2,
+    "type": "multiple",
+    "stem": "Which source formats can ingest.py read directly?",
+    "options": ["PDF", "DOCX", "Markdown", "Plain text"],
+    "answer": ["A", "B", "C", "D"],
+    "explanation": "PDF support uses PyMuPDF or Poppler; DOCX and text formats use the Python standard library.",
+    "tags": ["Ingestion"]
+  },
+  {
+    "number": 3,
+    "type": "single",
+    "stem": "What address does the local server bind to by default?",
+    "options": ["0.0.0.0", "127.0.0.1", "localhost:3000", "A public cloud endpoint"],
+    "answer": "B",
+    "explanation": "The default host is 127.0.0.1. LAN exposure is opt-in through --lan.",
+    "tags": ["Security"]
+  },
+  {
+    "number": 4,
+    "type": "single",
+    "stem": "Which script rebuilds content/index.json after Markdown notes are added?",
+    "options": ["build_notes.py", "make_launcher.py", "apply_theme.py", "doctor.py"],
+    "answer": "A",
+    "explanation": "build_notes.py scans content/ and writes the note index consumed by the front end.",
+    "tags": ["Workflow"]
+  },
+  {
+    "number": 5,
+    "type": "single",
+    "stem": "What does the --lan option change?",
+    "options": ["It uploads the app to a server", "It enables cloud sync", "It binds the local service to 0.0.0.0 for trusted-LAN access", "It creates a WeChat mini program"],
+    "answer": "C",
+    "explanation": "LAN mode is intended for a phone on the same trusted network. The app has no authentication layer.",
+    "tags": ["Security", "Mobile"]
+  },
+  {
+    "number": 6,
+    "type": "single",
+    "stem": "Where should an uncertain extracted answer be recorded?",
+    "options": ["Invent a plausible answer", "Delete the question silently", "Mark the question needs_review instead of fabricating content", "Put the answer in a public cloud note"],
+    "answer": "C",
+    "explanation": "The source material remains authoritative; uncertain items should be flagged for review.",
+    "tags": ["Workflow"]
+  }
+]

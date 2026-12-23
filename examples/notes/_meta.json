@@ -1,0 +1,7 @@
+{
+  "name": "Demo Notes",
+  "default_group": "Fundamentals",
+  "groups": {
+    "02-security.md": "Operations"
+  }
+}

@@ -1,0 +1,173 @@
+/* 手机优先版式：仅在 <html data-layout="mobile"> 时生效。
+   目标：单列、拇指可达的底部导航、44px 触控目标、全屏抽屉与答题卡。
+   颜色全部走 theme.css 的变量，切换预设不需要改这里。 */
+
+html[data-layout="mobile"] body{
+  padding-bottom:calc(56px + env(safe-area-inset-bottom));
+  font-size:16px;
+}
+html[data-layout="mobile"] .topbar{
+  height:52px;gap:8px;padding:0 14px;
+}
+html[data-layout="mobile"] .brand{min-width:0;flex:1}
+html[data-layout="mobile"] .brand-mark{width:28px;height:28px;padding:6px 5px}
+html[data-layout="mobile"] .brand-copy strong{font-size:15px}
+html[data-layout="mobile"] .brand-copy small{display:none}
+html[data-layout="mobile"] .system-status{display:none}
+
+/* 主导航改为底部标签栏 */
+html[data-layout="mobile"] .main-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  height:calc(56px + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--paper);border-top:1px solid var(--line);
+  display:flex;align-items:stretch;gap:0;
+}
+html[data-layout="mobile"] .main-nav a{
+  flex:1;justify-content:center;padding:0;min-height:44px;
+  border-bottom:0;border-top:3px solid transparent;font-size:13px;
+}
+html[data-layout="mobile"] .main-nav a.active{
+  border-top-color:var(--blue);border-bottom-color:transparent;
+  background:var(--blue-soft);
+}
+
+html[data-layout="mobile"] main{
+  padding:12px 12px 16px;min-height:calc(100vh - 52px);
+}
+html[data-layout="mobile"] .page-head{
+  flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px;
+}
+html[data-layout="mobile"] .page-title h1{font-size:20px}
+html[data-layout="mobile"] .page-actions{width:100%}
+html[data-layout="mobile"] .page-actions .btn{flex:1}
+
+/* 触控目标不小于 44px */
+html[data-layout="mobile"] .btn{min-height:44px;padding:10px 14px}
+html[data-layout="mobile"] .btn.small{min-height:38px}
+html[data-layout="mobile"] .icon-btn{width:42px;height:42px}
+html[data-layout="mobile"] select,
+html[data-layout="mobile"] input[type=text],
+html[data-layout="mobile"] input[type=search]{
+  min-height:44px;font-size:16px;
+}
+
+/* 练习页：单列 + 紧凑筛选区 */
+html[data-layout="mobile"] .practice-layout,
+html[data-layout="mobile"] .wrong-layout,
+html[data-layout="mobile"] .knowledge-layout{
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;
+}
+html[data-layout="mobile"] .question-rail,
+html[data-layout="mobile"] .knowledge-tree,
+html[data-layout="mobile"] .toc{
+  position:static;max-height:none;
+}
+html[data-layout="mobile"] .question-rail{border-top-width:2px}
+html[data-layout="mobile"] .rail-block{padding:12px}
+html[data-layout="mobile"] .rail-title{font-size:16px}
+html[data-layout="mobile"] .mode-tabs{
+  grid-template-columns:repeat(4,1fr);margin:8px 0 10px;
+}
+html[data-layout="mobile"] .mode-tabs button{
+  padding:10px 4px;font-size:12px;border-right:1px solid var(--line);
+}
+html[data-layout="mobile"] .mode-tabs button:nth-child(2n){border-right:1px solid var(--line)}
+html[data-layout="mobile"] .mode-tabs button:nth-child(4n){border-right:0}
+html[data-layout="mobile"] .rail-stats b{font-size:18px}
+html[data-layout="mobile"] .rail-tip{display:none}
+
+/* 筛选区折叠：首屏先给题目，筛选与进度按需展开 */
+html[data-layout="mobile"] .question-rail{
+  display:block;border:0;background:transparent;
+}
+html[data-layout="mobile"] .rail-fold{
+  background:var(--paper);border:1px solid var(--line);
+  border-top:2px solid var(--blue);border-radius:4px;overflow:hidden;
+}
+html[data-layout="mobile"] .rail-fold-head{
+  display:flex;align-items:center;gap:10px;
+  min-height:52px;padding:0 14px;cursor:pointer;list-style:none;
+}
+html[data-layout="mobile"] .rail-fold-head::-webkit-details-marker{display:none}
+html[data-layout="mobile"] .rail-fold-main{font-size:14px;font-weight:700}
+html[data-layout="mobile"] .rail-fold-meta{
+  margin-left:auto;font-size:12px;color:var(--muted);
+}
+html[data-layout="mobile"] .rail-fold-cue{
+  width:8px;height:8px;flex:none;margin-left:2px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .15s;
+}
+html[data-layout="mobile"] .rail-fold[open] .rail-fold-cue{transform:rotate(-135deg)}
+html[data-layout="mobile"] .rail-body>.rail-block:first-child{padding-top:10px}
+
+html[data-layout="mobile"] .question-sheet{
+  min-height:0;box-shadow:none;border-top-width:2px;
+}
+html[data-layout="mobile"] .question-top{padding:14px 14px 12px;gap:10px}
+html[data-layout="mobile"] .question-number{font-size:20px}
+html[data-layout="mobile"] .question-body{padding:16px 14px 14px}
+html[data-layout="mobile"] .stem{font-size:17px;line-height:1.7}
+html[data-layout="mobile"] .options{gap:10px;margin-top:16px}
+html[data-layout="mobile"] .option{
+  grid-template-columns:30px minmax(0,1fr);gap:10px;
+  padding:13px 12px;min-height:52px;
+}
+html[data-layout="mobile"] .option-key{width:28px;height:28px;font-size:12px}
+html[data-layout="mobile"] .option-text{font-size:16px;line-height:1.5}
+html[data-layout="mobile"] .answer-actions{gap:8px;margin-top:16px;padding-top:14px}
+html[data-layout="mobile"] .answer-hint{flex-basis:100%;margin:0 0 2px}
+html[data-layout="mobile"] .answer-actions .btn{flex:1}
+html[data-layout="mobile"] .question-foot{padding:10px 12px;gap:8px}
+html[data-layout="mobile"] .foot-nav{flex:1}
+html[data-layout="mobile"] .foot-nav .btn{flex:1;min-height:42px}
+html[data-layout="mobile"] .verdict{padding:14px;margin-top:16px}
+html[data-layout="mobile"] .explanation{font-size:15px}
+
+html[data-layout="mobile"] .stat-strip{grid-template-columns:1fr 1fr}
+html[data-layout="mobile"] .stat-strip>div{padding:12px;min-height:72px}
+html[data-layout="mobile"] .stat-strip b{font-size:22px}
+html[data-layout="mobile"] .stat-strip>div:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+html[data-layout="mobile"] .stat-strip>div:nth-child(4){border-top:1px solid var(--line)}
+
+/* 错题本与笔记 */
+html[data-layout="mobile"] .wrong-list{max-height:none;overflow:visible}
+html[data-layout="mobile"] .weak-item{padding:12px}
+html[data-layout="mobile"] .wrong-row{padding:12px}
+html[data-layout="mobile"] .reader{min-height:0;box-shadow:none}
+html[data-layout="mobile"] .reader-head{padding:16px 14px 12px}
+html[data-layout="mobile"] .reader-title{font-size:23px}
+html[data-layout="mobile"] .reader-body{padding:16px 14px 24px}
+html[data-layout="mobile"] .md{font-size:16px;line-height:1.78}
+html[data-layout="mobile"] .md h1{font-size:22px}
+html[data-layout="mobile"] .md h2{font-size:19px}
+html[data-layout="mobile"] .md h3{font-size:17px}
+html[data-layout="mobile"] .md pre{padding:12px;font-size:12px}
+html[data-layout="mobile"] .chapter-brief ol{grid-template-columns:1fr}
+
+/* 抽屉与弹层全屏化 */
+html[data-layout="mobile"] .drawer{width:100vw;box-shadow:none}
+html[data-layout="mobile"] .drawer-head{padding:16px 14px 12px}
+html[data-layout="mobile"] .drawer-title{font-size:21px}
+html[data-layout="mobile"] .drawer-body{padding:16px 14px 32px}
+html[data-layout="mobile"] .modal{
+  left:0;top:0;transform:none;width:100vw;height:100%;max-height:100%;
+  border:0;border-top:4px solid var(--blue);
+}
+html[data-layout="mobile"] .modal-head{padding:12px 14px}
+html[data-layout="mobile"] .modal-body{padding:14px}
+html[data-layout="mobile"] .modal.narrow{width:100vw}
+html[data-layout="mobile"] .sheet-grid{
+  grid-template-columns:repeat(5,1fr);gap:8px;
+}
+html[data-layout="mobile"] .sheet-item{height:44px;font-size:12px}
+html[data-layout="mobile"] .toast{
+  bottom:calc(68px + env(safe-area-inset-bottom));max-width:90vw;
+}
+
+@media (max-width:360px){
+  html[data-layout="mobile"] .brand-copy strong{font-size:14px}
+  html[data-layout="mobile"] .stem{font-size:16px}
+  html[data-layout="mobile"] .sheet-grid{grid-template-columns:repeat(4,1fr)}
+}
